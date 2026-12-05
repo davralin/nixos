@@ -265,7 +265,7 @@
           "set:bios,60,PXEClient:Arch:00000"
           "set:efi64,60,PXEClient:Arch:00007"
           "set:efi64-2,60,PXEClient:Arch:00009"
-          "set:efi64-3,60,PXEClient:Arch:0000B"
+          "set:efi64-3,option:client-arch,11"
         ];
         dhcp-boot = [
           "tag:bios,netboot.xyz.kpxe"
