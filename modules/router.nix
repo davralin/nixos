@@ -249,11 +249,13 @@
   services = {
     avahi = {
       enable = true;
-      reflector = true;
-      allowInterfaces = [
-        "lan"
-        "wg0"
-      ];
+      settings = {
+        reflector.enable-reflector = true;
+        server.allow-interfaces = [
+          "lan"
+          "wg0"
+        ];
+      };
     };
     dnsmasq = {
       enable = true;
