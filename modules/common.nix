@@ -22,7 +22,7 @@
     ncdu
     nmap
     rclone
-    silver-searcher
+    silver-searcher-ng
     tcpdump
     tmux
     vim

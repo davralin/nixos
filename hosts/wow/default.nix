@@ -75,7 +75,6 @@
 
   fileSystems."/nix/persist".neededForBoot = true;
 
-  boot.initrd.systemd.enable = true;
   boot.initrd.systemd.services.rollback = {
     description = "Rollback btrfs root subvolume";
     wantedBy = [ "initrd.target" ];
