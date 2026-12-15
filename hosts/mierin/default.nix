@@ -12,7 +12,7 @@
       ../../modules/auto-update.nix
       ../../modules/common.nix
       ../../modules/garbage-collect.nix
-      ../../modules/impermanence-root.nix
+      ../../modules/impermanence-persistence.nix
       ../../modules/libvirtd.nix
       ../../modules/locale.nix
       ../../modules/mikr.nix

@@ -1,7 +1,10 @@
 { config, pkgs, inputs, lib, ... }:
 
 {
-  imports = [ inputs.home-manager.nixosModules.home-manager ];
+  imports = [
+    inputs.home-manager.nixosModules.home-manager
+    ./pipewire.nix
+  ];
 
   # X11 + i3 + LightDM
   services.xserver = {
@@ -22,15 +25,6 @@
   # Gnome keyring — unlocked at login via PAM
   security.pam.services.lightdm.enableGnomeKeyring = true;
   services.gnome.gnome-keyring.enable = true;
-
-  # Audio — PipeWire with PulseAudio compatibility
-  security.rtkit.enable = true;
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
-  };
 
   # Flatpak — for Buffer
   services.flatpak.enable = true;

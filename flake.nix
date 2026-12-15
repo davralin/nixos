@@ -29,6 +29,7 @@
       away-nas = mkHost "away-nas";
       isam     = mkHost "isam";
       wow      = mkHost "wow";
+      writer   = mkHost "writer";
     };
   };
 }

@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 
 {
   environment.systemPackages = with pkgs; [
@@ -8,8 +8,10 @@
     usbutils
   ];
 
-  # If we are physical, we need more monitoring of physical things
+  # Physical systems need device firmware, firmware updates, disk monitoring,
+  # and thermal management.
+  hardware.enableRedistributableFirmware = true;
   services.fwupd.enable = true;
   services.smartd.enable = true;
-
+  services.thermald.enable = true;
 }

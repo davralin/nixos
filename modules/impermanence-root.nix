@@ -1,38 +1,29 @@
-{ config, pkgs, inputs, lib, ... }:
+{ ... }:
 
 {
-  imports = [ inputs.impermanence.nixosModules.impermanence ];
+  # Btrfs impermanent-root convention for new hosts:
+  # Disko root partition label disk-main-root with @, @nix, @persist, @home, @tmp.
+  fileSystems."/nix/persist".neededForBoot = true;
 
-  # Yololol
-  users.users.root.initialPassword = "hunter2";
+  boot.initrd.systemd.services.rollback = {
+    description = "Rollback btrfs root subvolume";
+    wantedBy = [ "initrd.target" ];
+    after = [ "dev-disk-by\\x2dpartlabel-disk\\x2dmain\\x2droot.device" ];
+    before = [ "sysroot.mount" ];
+    unitConfig.DefaultDependencies = "no";
+    serviceConfig.Type = "oneshot";
+    script = ''
+      mkdir -p /mnt
+      mount -t btrfs -o subvol=/ /dev/disk/by-partlabel/disk-main-root /mnt
 
-  environment.persistence."/nix/persist" = {
-    hideMounts = true;
-    directories = [
-      "/etc/NetworkManager/system-connections"
-      "/etc/nixos"
-      "/opt"
-      "/var/log"
-      "/var/lib/acme"
-      "/var/cache/fontconfig"
-      "/var/lib/bluetooth"
-      "/var/lib/dnsmasq"
-      "/var/lib/flatpak"
-      "/var/lib/fwupd"
-      "/var/lib/nixos"
-      "/var/lib/tailscale"
-    ] ++ lib.optionals config.services.adguardhome.enable [
-      {
-        directory = "/var/lib/private/AdGuardHome";
-        mode = "0700";
-      }
-    ];
-    files = [
-      "/etc/machine-id"
-      "/etc/ssh/ssh_host_rsa_key"
-      "/etc/ssh/ssh_host_rsa_key.pub"
-      "/etc/ssh/ssh_host_ed25519_key"
-      "/etc/ssh/ssh_host_ed25519_key.pub"
-    ];
+      btrfs subvolume delete --recursive /mnt/@ 2>/dev/null || true
+      btrfs subvolume delete --recursive /mnt/@tmp 2>/dev/null || true
+
+      btrfs subvolume create /mnt/@
+      btrfs subvolume create /mnt/@tmp
+      chmod 1777 /mnt/@tmp
+
+      umount /mnt
+    '';
   };
 }

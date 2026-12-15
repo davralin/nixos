@@ -5,7 +5,7 @@
     ./hardware-configuration.nix
     ../../modules/common.nix
     ../../modules/desktop-i3.nix
-    ../../modules/impermanence-root.nix
+    ../../modules/impermanence-persistence.nix
     ../../modules/locale.nix
     ../../modules/mikr.nix
     ../../modules/openzfs.nix

@@ -16,7 +16,7 @@
       ../../modules/garbage-collect.nix
       ../../modules/garage.nix
       ../../modules/haproxy.nix
-      ../../modules/impermanence-root.nix
+      ../../modules/impermanence-persistence.nix
       ../../modules/locale.nix
       ../../modules/mikr.nix
       ../../modules/node-exporter.nix
