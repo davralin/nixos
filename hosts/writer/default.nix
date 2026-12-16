@@ -1,17 +1,10 @@
 { inputs, lib, pkgs, ... }:
 
-let
-  libreoffice = pkgs.libreoffice.override {
-    unwrapped = pkgs.libreoffice.unwrapped.override {
-      langs = [ "en-US" "nb" ];
-    };
-  };
-in
-
 {
   imports = [
     inputs.disko.nixosModules.disko
     inputs.home-manager.nixosModules.home-manager
+    inputs.nix-flatpak.nixosModules.nix-flatpak
     ./disko.nix
     ../../modules/bluetooth.nix
     ../../modules/common.nix
@@ -45,12 +38,21 @@ in
   i18n.defaultLocale = lib.mkForce "nb_NO.UTF-8";
 
   environment.systemPackages = [
-    libreoffice
     pkgs.hunspellDicts.nb_NO
     pkgs.openttd
     pkgs.supertux
     pkgs.veloren
   ];
+
+  services.flatpak = {
+    enable = true;
+    packages = [ "org.libreoffice.LibreOffice" ];
+    overrides.settings."org.libreoffice.LibreOffice".Environment = {
+      LANG = "nb_NO.UTF-8";
+      LC_MESSAGES = "nb_NO.UTF-8";
+      DICPATH = "${pkgs.hunspellDicts.nb_NO}/share/hunspell";
+    };
+  };
 
   # ThinkPad X260 hardware: Intel Skylake, SATA SSD, Intel 8260 Wi-Fi.
   boot.initrd.availableKernelModules = [
