@@ -11,7 +11,6 @@
     hideMounts = true;
     directories = [
       "/etc/NetworkManager/system-connections"
-      "/etc/nixos"
       "/opt"
       "/var/log"
       "/var/lib/acme"

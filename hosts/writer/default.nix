@@ -7,6 +7,7 @@
     inputs.nix-flatpak.nixosModules.nix-flatpak
     ./disko.nix
     ../../modules/bluetooth.nix
+    ../../modules/auto-update.nix
     ../../modules/common.nix
     ../../modules/garbage-collect.nix
     ../../modules/desktop-plasma6.nix
